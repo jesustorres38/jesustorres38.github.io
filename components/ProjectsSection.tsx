@@ -9,7 +9,7 @@ const projects = [
     name: "Adidas",
     description:
       "Web and mobile app that is dedicated to the manufacture of sports equipment and fashion products.",
-    image: "./adidas.png",
+    image: "/adidas.webp",
     github: "https://github.com/adidas",
     link: "https://www.adidas.com/us",
   },
@@ -17,26 +17,26 @@ const projects = [
     name: "LeadTech Group",
     description:
       "Online project incubator base in barcelona. They mainly use jamstack.",
-    image: "./leadtech-group.png",
+    image: "/leadtech-group.webp",
     link: "https://leadtech.com/",
   },
   {
     name: "Netcentric SLU",
     description:
       "Software company specialized in development with AEM (adobe experience manager).",
-    image: "./netcentric.png",
+    image: "/netcentric.webp",
     github: "https://github.com/Netcentric",
-    link: "https://www.netcentric.biz//",
+    link: "https://www.netcentric.biz/",
   },
 ]
 
 const ProjectsSection = () => {
   return (
     <section id='projects'>
-      <h1 className='my-10 text-center font-bold text-4xl'>
+      <h2 className='my-10 text-center font-bold text-4xl'>
         Work Experience
-        <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded'></hr>
-      </h1>
+        <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded-sm'></hr>
+      </h2>
       <p className='text-center text-neutral-600 dark:text-neutral-400 mb-10'>
         Companies and organizations I have contributed to as a Software Engineer.
       </p>
@@ -46,7 +46,7 @@ const ProjectsSection = () => {
           return (
             <div key={idx}>
               <SlideUp offset='-300px 0px -300px 0px'>
-                <div className='flex flex-col  animate-slideUpCubiBezier animation-delay-2 md:flex-row md:space-x-12'>
+                <div className='flex flex-col md:flex-row md:space-x-12'>
                   <div className=' md:w-1/2'>
                     <Link href={project.link}>
                       <Image
@@ -59,7 +59,7 @@ const ProjectsSection = () => {
                     </Link>
                   </div>
                   <div className='mt-8 md:w-1/2'>
-                    <h1 className='text-4xl font-bold mb-6'>{project.name}</h1>
+                    <h3 className='text-4xl font-bold mb-6'>{project.name}</h3>
                     <p className='text-xl leading-7 mb-4 text-neutral-600 dark:text-neutral-400'>
                       {project.description}
                     </p>
