@@ -14,7 +14,7 @@ module.exports = {
       fontFamily: {
         sans: ["var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
-      screens: { sm: "480px", md: "768px", lg: "976px", xl: "1440pd" },
+      screens: { sm: "480px", md: "768px", lg: "976px", xl: "1440px" },
       animation: {
         fadeIn: "fadeIn 1.5s",
         bounce:
