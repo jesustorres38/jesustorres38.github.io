@@ -8,7 +8,6 @@ const description =
   "Personal portfolio of Jesus Torres, Software Engineer based in Barcelona, Spain."
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jesustorres38.github.io"),
   title,
   description,
   alternates: { canonical: "/" },

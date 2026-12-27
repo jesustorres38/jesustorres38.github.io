@@ -2,7 +2,12 @@ import "../styles/global.css"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Providers from "@/components/Providers"
+import type { Metadata } from "next"
 import { Plus_Jakarta_Sans } from "next/font/google"
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://jesustorres38.github.io"),
+}
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
