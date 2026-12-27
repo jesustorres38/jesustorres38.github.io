@@ -33,7 +33,7 @@ const HeroSection = () => {
           </p>
           <Link
             to='projects'
-            className='text-neutral-100 font-semibold px-6 py-3 bg-violet-600 rounded shadow hover:bg-violet-700 cursor-pointer'
+            className='text-neutral-100 font-semibold px-6 py-3 bg-violet-600 rounded-sm shadow-sm hover:bg-violet-700 cursor-pointer'
             activeClass='active'
             spy={true}
             smooth={true}

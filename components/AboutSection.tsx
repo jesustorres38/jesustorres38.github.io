@@ -27,7 +27,7 @@ const AboutSection = () => {
       <div className='my-12 pb-12 md:pt-16 md:pb-48'>
         <h2 className='text-center font-bold text-4xl'>
           About Me
-          <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded'></hr>
+          <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded-sm'></hr>
         </h2>
 
         <div className='flex flex-col space-y-10 items-stretch justify-center align-top md:space-x-10 md:space-y-0 md:p-4 md:flex-row md:text-left'>
@@ -65,7 +65,7 @@ const AboutSection = () => {
                 return (
                   <p
                     key={idx}
-                    className='bg-gray-200 px-4 py-2 mr-2 mt-2 text-gray-500 hover:bg-violet-600 hover:text-white rounded font-semibold'
+                    className='bg-gray-200 px-4 py-2 mr-2 mt-2 text-gray-500 hover:bg-violet-600 hover:text-white rounded-sm font-semibold'
                   >
                     {item.skill}
                   </p>

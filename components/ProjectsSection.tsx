@@ -35,7 +35,7 @@ const ProjectsSection = () => {
     <section id='projects'>
       <h2 className='my-10 text-center font-bold text-4xl'>
         Work Experience
-        <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded'></hr>
+        <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded-sm'></hr>
       </h2>
       <p className='text-center text-neutral-600 dark:text-neutral-400 mb-10'>
         Companies and organizations I have contributed to as a Software Engineer.

@@ -35,7 +35,7 @@ export default function RootLayout({
           media='(prefers-color-scheme: dark)'
         />
       </head>
-      <body className='bg-[radial-gradient(ellipse_at_top,_#ede9fe_0%,_#ffffff_60%)] dark:bg-[radial-gradient(ellipse_at_top,_#1c1917_0%,_#0c0a09_100%)]'>
+      <body className='bg-[radial-gradient(ellipse_at_top,#ede9fe_0%,#ffffff_60%)] dark:bg-[radial-gradient(ellipse_at_top,#1c1917_0%,#0c0a09_100%)]'>
         <Providers>
           <Navbar />
           {children}
