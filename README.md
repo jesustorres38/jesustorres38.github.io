@@ -1,26 +1,36 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Jesus Torres – Portfolio
 
-## Getting Started
+Personal portfolio, live at [jesustorres38.github.io](https://jesustorres38.github.io/).
 
-First, run the development server:
+Built with [Next.js](https://nextjs.org/) (static export), React, TypeScript and [Tailwind CSS](https://tailwindcss.com/).
+
+## Getting started
+
+Requires Node.js 26, the version used in CI.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Generate the static site in `out/` |
+| `npx serve out` | Preview the generated site |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` – layout, page, metadata and social preview image
+- `components/` – page sections and navigation
+- `public/` – images
+- `styles/global.css` – Tailwind theme, breakpoints and animations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
+
+Every push to `main` lints, builds and publishes the site to GitHub Pages through [this workflow](.github/workflows/nextjs.yml).
