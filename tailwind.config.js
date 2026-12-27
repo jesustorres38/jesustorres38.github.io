@@ -16,7 +16,7 @@ module.exports = {
       },
       screens: { sm: "480px", md: "768px", lg: "976px", xl: "1440px" },
       animation: {
-        fadeIn: "fadeIn 1.5s",
+        fadeIn: "fadeIn 1.5s 0.2s backwards",
         bounce:
           "bounce 0.5s alternate cubic-bezier(0.95, 0.05, 0.795, 0.035) infinite",
         slideUp: "slideUp 0.5s",
