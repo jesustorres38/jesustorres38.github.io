@@ -3,9 +3,24 @@ import HeroSection from "@/components/HeroSection"
 import ProjectsSection from "@/components/ProjectsSection"
 import type { Metadata } from "next"
 
+const title = "Jesus Torres"
+const description =
+  "Personal portfolio of Jesus Torres, Software Engineer based in Barcelona, Spain."
+
 export const metadata: Metadata = {
-  title: "Jesus Torres",
-  description: "Personal portfolio of Jesus Torres, Software Engineer based in Barcelona, Spain.",
+  metadataBase: new URL("https://jesustorres38.github.io"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: title,
+    locale: "en_US",
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
 }
 
 export default function Home() {

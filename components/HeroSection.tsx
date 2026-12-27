@@ -11,7 +11,7 @@ const HeroSection = () => {
         <div className='relative md:mt-2 md:w-1/2 flex justify-center'>
           <div className='absolute inset-0 rounded-full bg-violet-200 dark:bg-violet-900/30 blur-3xl -z-10' />
           <Image
-            src='./profile.png'
+            src='/profile.webp'
             alt='Jesus Torres profile photo'
             width={325}
             height={325}
