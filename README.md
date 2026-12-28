@@ -24,10 +24,18 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Generate the static site in `out/` |
 | `npx serve out` | Preview the generated site |
 
+## Adding a project
+
+1. Add an entry to `data/projects.ts`. `name`, `description` and `tags` are required.
+2. Optionally, save a 1200x675 WebP screenshot in `public/projects/` and set `image` to `/projects/<file>.webp`.
+
+The Projects section and its menu link appear once the list has at least one entry.
+
 ## Project structure
 
 - `app/` – layout, page, metadata and social preview image
 - `components/` – page sections and navigation
+- `data/projects.ts` – personal projects
 - `public/` – images
 - `styles/global.css` – Tailwind theme, breakpoints and animations
 

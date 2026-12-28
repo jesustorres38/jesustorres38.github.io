@@ -5,6 +5,7 @@ import { Link } from "react-scroll"
 import { useTheme } from "next-themes"
 import { RiMoonFill, RiSunLine } from "react-icons/ri"
 import { IoMdMenu, IoMdClose } from "react-icons/io"
+import { projects } from "@/data/projects"
 
 interface NavItem {
   label: string
@@ -22,8 +23,9 @@ const NAV_ITEMS: Array<NavItem> = [
   },
   {
     label: "Experience",
-    page: "projects",
+    page: "experience",
   },
+  ...(projects.length > 0 ? [{ label: "Projects", page: "projects" }] : []),
 ]
 
 export default function Navbar() {

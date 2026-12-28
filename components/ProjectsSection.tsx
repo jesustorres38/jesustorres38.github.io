@@ -3,88 +3,87 @@ import Image from "next/image"
 import Link from "next/link"
 import SlideUp from "./SlideUp"
 import { BsGithub, BsArrowUpRightSquare } from "react-icons/bs"
-
-const projects = [
-  {
-    name: "Adidas",
-    description:
-      "Web and mobile app that is dedicated to the manufacture of sports equipment and fashion products.",
-    image: "/adidas.webp",
-    github: "https://github.com/adidas",
-    link: "https://www.adidas.com/us",
-  },
-  {
-    name: "LeadTech Group",
-    description:
-      "Online project incubator base in barcelona. They mainly use jamstack.",
-    image: "/leadtech-group.webp",
-    link: "https://leadtech.com/",
-  },
-  {
-    name: "Netcentric SLU",
-    description:
-      "Software company specialized in development with AEM (adobe experience manager).",
-    image: "/netcentric.webp",
-    github: "https://github.com/Netcentric",
-    link: "https://www.netcentric.biz/",
-  },
-]
+import { projects } from "@/data/projects"
 
 const ProjectsSection = () => {
+  if (projects.length === 0) return null
+
   return (
-    <section id='projects'>
+    <section id='projects' className='mt-28'>
       <h2 className='my-10 text-center font-bold text-4xl'>
-        Work Experience
+        Personal Projects
         <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded-sm'></hr>
       </h2>
       <p className='text-center text-neutral-600 dark:text-neutral-400 mb-10'>
-        Companies and organizations I have contributed to as a Software Engineer.
+        Things I have built in my free time.
       </p>
 
-      <div className='flex flex-col space-y-28'>
-        {projects.map((project, idx) => {
-          return (
-            <div key={idx}>
-              <SlideUp offset='-300px 0px -300px 0px'>
-                <div className='flex flex-col md:flex-row md:space-x-12'>
-                  <div className=' md:w-1/2'>
-                    <Link href={project.link}>
-                      <Image
-                        src={project.image}
-                        alt={project.name}
-                        width={1000}
-                        height={1000}
-                        className='rounded-xl shadow-xl hover:opacity-70'
+      <div className='grid gap-10 md:grid-cols-2'>
+        {projects.map((project) => (
+          <SlideUp key={project.name}>
+            <article className='flex flex-col h-full overflow-hidden rounded-xl shadow-xl bg-white dark:bg-stone-900 dark:border dark:border-stone-700'>
+              <div className='relative aspect-video bg-violet-100 dark:bg-violet-900/30'>
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={`${project.name} screenshot`}
+                    fill
+                    className='object-cover'
+                  />
+                ) : (
+                  <div
+                    aria-hidden='true'
+                    className='flex h-full items-center justify-center p-6 text-center text-3xl font-bold text-violet-600 dark:text-violet-300'
+                  >
+                    {project.name}
+                  </div>
+                )}
+              </div>
+              <div className='flex flex-col grow p-6'>
+                <h3 className='text-2xl font-bold mb-2'>{project.name}</h3>
+                <p className='leading-7 text-neutral-600 dark:text-neutral-400'>
+                  {project.description}
+                </p>
+                <div className='flex flex-wrap mt-2 mb-6'>
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className='bg-gray-200 px-3 py-1 mr-2 mt-2 text-sm text-gray-500 rounded-sm font-semibold'
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className='flex flex-row mt-auto space-x-4'>
+                  {project.github && (
+                    <Link
+                      href={project.github}
+                      target='_blank'
+                      aria-label={`${project.name} GitHub repository`}
+                    >
+                      <BsGithub
+                        size={30}
+                        className='hover:-translate-y-1 transition-transform cursor-pointer hover:text-violet-600'
                       />
                     </Link>
-                  </div>
-                  <div className='mt-8 md:w-1/2'>
-                    <h3 className='text-4xl font-bold mb-6'>{project.name}</h3>
-                    <p className='text-xl leading-7 mb-4 text-neutral-600 dark:text-neutral-400'>
-                      {project.description}
-                    </p>
-                    <div className='flex flex-row align-bottom space-x-4'>
-                      {project.github && (
-                        <Link href={project.github} target='_blank' aria-label={`${project.name} GitHub repository`}>
-                          <BsGithub
-                            size={30}
-                            className='hover:-translate-y-1 transition-transform cursor-pointer hover:text-violet-600'
-                          />
-                        </Link>
-                      )}
-                      <Link href={project.link} target='_blank' aria-label={`Visit ${project.name}`}>
-                        <BsArrowUpRightSquare
-                          size={30}
-                          className='hover:-translate-y-1 transition-transform cursor-pointer hover:text-violet-600'
-                        />
-                      </Link>
-                    </div>
-                  </div>
+                  )}
+                  {project.link && (
+                    <Link
+                      href={project.link}
+                      target='_blank'
+                      aria-label={`Visit ${project.name}`}
+                    >
+                      <BsArrowUpRightSquare
+                        size={30}
+                        className='hover:-translate-y-1 transition-transform cursor-pointer hover:text-violet-600'
+                      />
+                    </Link>
+                  )}
                 </div>
-              </SlideUp>
-            </div>
-          )
-        })}
+              </div>
+            </article>
+          </SlideUp>
+        ))}
       </div>
     </section>
   )

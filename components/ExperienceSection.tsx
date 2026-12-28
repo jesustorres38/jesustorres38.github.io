@@ -1,0 +1,93 @@
+import React from "react"
+import Image from "next/image"
+import Link from "next/link"
+import SlideUp from "./SlideUp"
+import { BsGithub, BsArrowUpRightSquare } from "react-icons/bs"
+
+const companies = [
+  {
+    name: "Adidas",
+    description:
+      "Web and mobile app that is dedicated to the manufacture of sports equipment and fashion products.",
+    image: "/adidas.webp",
+    github: "https://github.com/adidas",
+    link: "https://www.adidas.com/us",
+  },
+  {
+    name: "LeadTech Group",
+    description:
+      "Online project incubator base in barcelona. They mainly use jamstack.",
+    image: "/leadtech-group.webp",
+    link: "https://leadtech.com/",
+  },
+  {
+    name: "Netcentric SLU",
+    description:
+      "Software company specialized in development with AEM (adobe experience manager).",
+    image: "/netcentric.webp",
+    github: "https://github.com/Netcentric",
+    link: "https://www.netcentric.biz/",
+  },
+]
+
+const ExperienceSection = () => {
+  return (
+    <section id='experience'>
+      <h2 className='my-10 text-center font-bold text-4xl'>
+        Work Experience
+        <hr className='w-6 h-1 mx-auto my-4 bg-violet-600 border-0 rounded-sm'></hr>
+      </h2>
+      <p className='text-center text-neutral-600 dark:text-neutral-400 mb-10'>
+        Companies and organizations I have contributed to as a Software Engineer.
+      </p>
+
+      <div className='flex flex-col space-y-28'>
+        {companies.map((company, idx) => {
+          return (
+            <div key={idx}>
+              <SlideUp offset='-300px 0px -300px 0px'>
+                <div className='flex flex-col md:flex-row md:space-x-12'>
+                  <div className=' md:w-1/2'>
+                    <Link href={company.link}>
+                      <Image
+                        src={company.image}
+                        alt={company.name}
+                        width={1000}
+                        height={1000}
+                        className='rounded-xl shadow-xl hover:opacity-70'
+                      />
+                    </Link>
+                  </div>
+                  <div className='mt-8 md:w-1/2'>
+                    <h3 className='text-4xl font-bold mb-6'>{company.name}</h3>
+                    <p className='text-xl leading-7 mb-4 text-neutral-600 dark:text-neutral-400'>
+                      {company.description}
+                    </p>
+                    <div className='flex flex-row align-bottom space-x-4'>
+                      {company.github && (
+                        <Link href={company.github} target='_blank' aria-label={`${company.name} GitHub repository`}>
+                          <BsGithub
+                            size={30}
+                            className='hover:-translate-y-1 transition-transform cursor-pointer hover:text-violet-600'
+                          />
+                        </Link>
+                      )}
+                      <Link href={company.link} target='_blank' aria-label={`Visit ${company.name}`}>
+                        <BsArrowUpRightSquare
+                          size={30}
+                          className='hover:-translate-y-1 transition-transform cursor-pointer hover:text-violet-600'
+                        />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </SlideUp>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+export default ExperienceSection
