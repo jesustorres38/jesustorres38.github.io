@@ -18,7 +18,11 @@ const ProjectsSection = () => {
         Things I have built in my free time.
       </p>
 
-      <div className='grid gap-10 md:grid-cols-2'>
+      <div
+        className={`grid gap-10 ${
+          projects.length === 1 ? "mx-auto max-w-lg" : "md:grid-cols-2"
+        }`}
+      >
         {projects.map((project) => (
           <SlideUp key={project.name}>
             <article className='flex flex-col h-full overflow-hidden rounded-xl shadow-xl bg-white dark:bg-stone-900 dark:border dark:border-stone-700'>
