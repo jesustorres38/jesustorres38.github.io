@@ -3,6 +3,9 @@ import React from "react"
 import Image from "next/image"
 import { Link } from "react-scroll"
 import { HiArrowDown } from "react-icons/hi"
+import { projects } from "@/data/projects"
+
+const hasProjects = projects.length > 0
 
 const HeroSection = () => {
   return (
@@ -32,7 +35,7 @@ const HeroSection = () => {
             sports.
           </p>
           <Link
-            to='projects'
+            to={hasProjects ? "projects" : "experience"}
             className='text-neutral-100 font-semibold px-6 py-3 bg-violet-600 rounded-sm shadow-sm hover:bg-violet-700 cursor-pointer'
             activeClass='active'
             spy={true}
@@ -40,7 +43,7 @@ const HeroSection = () => {
             offset={-100}
             duration={500}
           >
-            Projects
+            {hasProjects ? "Projects" : "Experience"}
           </Link>
         </div>
       </div>
