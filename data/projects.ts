@@ -21,6 +21,15 @@ export const projects: Project[] = [
     github: "https://github.com/jesustorres38/explorador-dni-3d",
     link: "https://partesdeldni.com",
   },
+  {
+    name: "Mix Players",
+    description:
+      "Team generator, match history and stats for a weekly basketball group in Barcelona. Paste the WhatsApp sign-up list and get two balanced teams.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Claude API"],
+    image: "/projects/mix-players.webp",
+    github: "https://github.com/jesustorres38/mix-players",
+    link: "https://mix-players.netlify.app",
+  },
   // {
   //   name: "My app",
   //   description: "One or two sentences about what it does.",
