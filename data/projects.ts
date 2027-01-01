@@ -30,6 +30,15 @@ export const projects: Project[] = [
     github: "https://github.com/jesustorres38/mix-players",
     link: "https://mix-players.netlify.app",
   },
+  {
+    name: "ivanbcn",
+    description:
+      "PWA for personal boxing trainers. Log a client's session and notes from your phone in under 30 seconds; each client checks their own history.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Playwright"],
+    image: "/projects/ivanbcn.webp",
+    github: "https://github.com/jesustorres38/ivan",
+    link: "https://ivanbcn.netlify.app",
+  },
   // {
   //   name: "My app",
   //   description: "One or two sentences about what it does.",
